@@ -15,7 +15,7 @@ G4 are closed below, on the runs and on the reading of the body against the repo
 and 3.4 did not close it: one maintainer wrote both callers. Every claim here names the run or
 the file it was read from.
 
-Last updated: 2026-12-17T11:08Z (test(render_report): pin finding_rows, account_rows, _snapshot, and account_status boundary behaviour; test(lock_dev_requirements): pin locked, resolve, hashes_for, stale boundary behaviour; test: pin boundary behaviour for cell, render_sarif, parse_args, and roadmap_progress.END; test(lock_dev_requirements): pin REQUIREMENTS, LOCK, HEADER and pinned boundary behaviour for #206-#209; close 9.70-9.73, pin render_report MARKDOWN_SPECIAL, MENTION, LINE_BREAK, NO_CHANGE_SUMMARY boundary tests; test: pin boundary behaviour for render_report and roadmap_progress; test(lock_dev_requirements, render_report): pin render, main, MARKER_PREFIX and MARKER_SUFFIX boundary behaviour)
+Last updated: 2026-12-17T11:08Z (test(render_report): pin finding_rows, account_rows, _snapshot, and account_status boundary behaviour; test(lock_dev_requirements): pin locked, resolve, hashes_for, stale boundary behaviour; test: pin boundary behaviour for cell, render_sarif, parse_args, and roadmap_progress.END; test(lock_dev_requirements): pin REQUIREMENTS, LOCK, HEADER and pinned boundary behaviour for #206-#209; close 9.70-9.73, pin render_report MARKDOWN_SPECIAL, MENTION, LINE_BREAK, NO_CHANGE_SUMMARY boundary tests; test: pin boundary behaviour for render_report and roadmap_progress; test(lock_dev_requirements, render_report): pin render, main, MARKER_PREFIX and MARKER_SUFFIX boundary behaviour; pin render_report Finding/Refused/escape/fenced boundary tests, tasks 9.74-9.77)
 rather than three, because a contributor who picked up two of them learned no format at all. The
 organization's `ISSUE_CONTRACT.md` in `posture-sec/.github` defines PI-1: a marker line naming the
 repository, the roadmap row, the kind and the wave tier, then nine numbered sections in the order a
@@ -958,6 +958,29 @@ it is why this repository's value right now is the plumbing rather than the find
   `encode_state`/`decode_state`, refuses a suffix missing its leading space, carrying an extra
   space or altered to another closer, and pins trailing text and `fit_body()` preservation;
   production escaping and the hidden state comment are unchanged. **Issue:** #217.
+- [x] **9.98** Pin `Finding` boundary behaviour with direct unit tests. Done-when:
+  `tests/test_scripts_render_reportpy_finding.py` calls `Finding()` with empty-string boundary
+  fields and a representative populated finding, asserting the exact mapping and insertion order,
+  and pins the total `TypedDict` definition (required keys, `str` annotations via
+  `get_type_hints`, and unvalidated partial/extra-key construction at runtime). Production code,
+  escaping, and the hidden state comment are unchanged. **Issue:** #230.
+- [x] **9.99** Pin `Refused` boundary behaviour with direct unit tests. Done-when:
+  `tests/test_scripts_render_reportpy_refused.py` constructs `Refused()` with no argument, an
+  empty message, and a representative refusal message, asserting `str()` and `args`, raise and
+  catch behaviour as `Refused` and `Exception`, and the direct `Exception` subclass hierarchy.
+  Production code, escaping, and the hidden state comment are unchanged. **Issue:** #231.
+- [x] **9.100** Pin `escape` boundary behaviour with direct unit tests. Done-when:
+  `tests/test_scripts_render_reportpy_escape.py` calls `escape()` with the empty string,
+  non-string values, line-ending-only and mixed line endings, every markdown special plus
+  backslash, standalone and word-adjacent mentions, bidi and zero-width characters, and a
+  combined hostile input, asserting exact outputs. Production code, escaping behaviour, and the
+  hidden state comment are unchanged. **Issue:** #232.
+- [x] **9.101** Pin `fenced` boundary behaviour with direct unit tests. Done-when:
+  `tests/test_scripts_render_reportpy_fenced.py` calls `fenced()` with the empty string,
+  non-string values, pipes, backticks, a combined pipe-and-backtick input, standalone and
+  word-adjacent mentions, markdown specials other than pipe and backtick, and an embedded
+  newline, asserting exact backtick-wrapped outputs. Production code, escaping behaviour, and
+  the hidden state comment are unchanged. **Issue:** #233.
 ## 6. Gates
 
 - [x] **G1** CI green on `main`: `ci / python` passing on the merged commit, and
@@ -1023,7 +1046,7 @@ it is why this repository's value right now is the plumbing rather than the find
 | 1 | The action | 11 | 11 | 100% |
 | 2 | Public shape | 12 | 13 | 92% |
 | 3 | Real use | 8 | 8 | 100% |
-| 9 (backlog) | Backlog, not scheduled | 98 | 99 | 99% |
+| 9 (backlog) | Backlog, not scheduled | 102 | 103 | 99% |
 | **All phases** | **Readiness total** | **38** | **39** | **97%** |
 | Gates | G1 to G5 | 4 | 5 | 80% |
 <!-- PROGRESS:END -->
@@ -1038,6 +1061,7 @@ it is why this repository's value right now is the plumbing rather than the find
 | 2026-12-17T11:08Z | Add focused stdlib boundary test suites for `REQUIREMENTS`, `LOCK`, `HEADER`, and `pinned()` in `scripts/lock_dev_requirements.py` (`tests/test_scripts_lock_dev_requirementspy_{requirements,lock,header,pinned}.py`, 17 new tests, 714 total locally) without modifying production code, escaping, or the hidden state comment. | 9.82, 9.83, 9.84, 9.85 |
 | 2026-12-17T11:09Z | Add focused boundary unit tests for `render_report.check_snapshot_scalars` (#248), `render_report.render` (#250), `render_report.main` (#253), and `roadmap_progress.START` (#254) without changing production code, escaping, or the hidden state comment; regenerate progress table and README metrics. | 9.90, 9.91, 9.92, 9.93 |
 | 2026-12-17T13:03Z | Tasks 9.94 to 9.97 close locally: added focused boundary and representative unit tests for `render` and `main` in `scripts/lock_dev_requirements.py` and for `MARKER_PREFIX` and `MARKER_SUFFIX` in `scripts/render_report.py` across four new stdlib-only test modules (`tests/test_scripts_lock_dev_requirementspy_render.py`, `tests/test_scripts_lock_dev_requirementspy_main.py`, `tests/test_scripts_render_reportpy_marker_prefix.py`, `tests/test_scripts_render_reportpy_marker_suffix.py`), adding 25 test cases without touching production code; escaping and the hidden state comment are unchanged. The issue paths name hyphenated filenames that `unittest` discovery skips because they are not valid module names, so the four modules use underscore filenames matching each issue's proof command. | 9.94, 9.95, 9.96, 9.97 |
+| 2026-12-17T13:17Z | Add focused boundary unit tests for `render_report.Finding` (#230, 9.74), `render_report.Refused` (#231, 9.75), `render_report.escape` (#232, 9.76), and `render_report.fenced` (#233, 9.77) without changing production code, escaping, or the hidden state comment; regenerate progress table and README metrics. | 9.98, 9.99, 9.100, 9.101 |
 | 2026-11-28T12:55Z | Replace unverified Run 1 (`132891045102` / ledger `65434172`) in `docs/MAINNET_RUN.md` and align 3.3/3.8 notes with a verified live `stellar-gauge check` mainnet run at ledger `65716863` (commit `3a2aad12088d61541c53fb33bcba4b40fa440b93`, `2026-11-28T12:53:16Z`, exit 0, 1 info finding) and explicitly document that `watch.yml` runs on testnet under D-03. | 3.3, 3.8 |
 | 2026-11-25 | Task 3.8 closes: record Tuesday 2026-11-10 scheduled run proof (Run 42826185995, Job 129863979977), verify fallback leave-alone path with no inputs context; earlier 65434172 note in `docs/MAINNET_RUN.md` superseded on 2026-11-28. | 3.8 |
 | 2026-11-25 | Merged dependabot PR #178: routine dependency bump, merged after the roadmap gate asked for this row. No task changes and no behaviour change; the pinned tool and action versions move together. | none ticked |
