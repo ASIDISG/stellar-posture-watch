@@ -48,16 +48,46 @@ class TestDecodeStateBoundary(unittest.TestCase):
     def test_empty_marker_payload_returns_none(self) -> None:
         self.assertIsNone(render_report.decode_state(f"{MARKER_PREFIX}{MARKER_SUFFIX}"))
 
-    def test_non_list_payload_returns_none(self) -> None:
-        self.assertIsNone(render_report.decode_state(_marker({"not": "a list"})))
+    def test_non_list_payloads_return_none(self) -> None:
+        for payload in ({"not": "a list"}, "text", 1, None):
+            with self.subTest(payload=payload):
+                self.assertIsNone(render_report.decode_state(_marker(payload)))
 
     def test_non_dict_entry_returns_none(self) -> None:
         self.assertIsNone(render_report.decode_state(_marker(["not-a-dict"])))
 
-    def test_missing_required_field_returns_none(self) -> None:
-        entry = _entry()
-        del entry["severity"]
-        self.assertIsNone(render_report.decode_state(_marker([entry])))
+    def test_missing_each_required_field_returns_none(self) -> None:
+        for field in ("account", "fingerprint", "rule", "severity"):
+            with self.subTest(field=field):
+                entry = _entry()
+                del entry[field]
+                self.assertIsNone(render_report.decode_state(_marker([entry])))
+
+    def test_malformed_base64_payload_returns_none(self) -> None:
+        for payload in ("A", "!!!not-base64!!!"):
+            with self.subTest(payload=payload):
+                self.assertIsNone(
+                    render_report.decode_state(f"{MARKER_PREFIX}{payload}{MARKER_SUFFIX}")
+                )
+
+    def test_invalid_json_payload_returns_none(self) -> None:
+        encoded = base64.urlsafe_b64encode(b"not-json").decode().rstrip("=")
+        body = f"{MARKER_PREFIX}{encoded}{MARKER_SUFFIX}"
+        self.assertIsNone(render_report.decode_state(body))
+
+    def test_missing_message_defaults_to_empty_string(self) -> None:
+        self.assertEqual(
+            render_report.decode_state(_marker([_entry()])),
+            [
+                {
+                    "account": ACCOUNT,
+                    "fingerprint": FP_A,
+                    "message": "",
+                    "rule": "flag-drift",
+                    "severity": "high",
+                }
+            ],
+        )
 
     def test_empty_list_payload_returns_empty_list(self) -> None:
         self.assertEqual(render_report.decode_state(_marker([])), [])
