@@ -15,7 +15,7 @@ G4 are closed below, on the runs and on the reading of the body against the repo
 and 3.4 did not close it: one maintainer wrote both callers. Every claim here names the run or
 the file it was read from.
 
-Last updated: 2026-12-17T11:08Z (test(render_report): pin finding_rows, account_rows, _snapshot, and account_status boundary behaviour; test(lock_dev_requirements): pin locked, resolve, hashes_for, stale boundary behaviour; test: pin boundary behaviour for cell, render_sarif, parse_args, and roadmap_progress.END)
+Last updated: 2026-12-17T11:08Z (test(render_report): pin finding_rows, account_rows, _snapshot, and account_status boundary behaviour; test(lock_dev_requirements): pin locked, resolve, hashes_for, stale boundary behaviour; test: pin boundary behaviour for cell, render_sarif, parse_args, and roadmap_progress.END; test(lock_dev_requirements): pin REQUIREMENTS, LOCK, HEADER and pinned boundary behaviour for #206-#209)
 rather than three, because a contributor who picked up two of them learned no format at all. The
 organization's `ISSUE_CONTRACT.md` in `posture-sec/.github` defines PI-1: a marker line naming the
 repository, the roadmap row, the kind and the wave tier, then nine numbered sections in the order a
@@ -867,6 +867,26 @@ it is why this repository's value right now is the plumbing rather than the find
   constant and exercises `replace_block()` and `main()` across empty blocks, EOF placement,
   duplicate `END` markers, missing or malformed `END` refusal, and a full check/write roundtrip;
   no production code changes. **Issue:** #255.
+- [x] **9.82** Pin `REQUIREMENTS` boundary behaviour at `scripts/lock_dev_requirements.py:30`.
+  Done-when: `tests/test_scripts_lock_dev_requirementspy_requirements.py` pins the path contract
+  (`ROOT / "requirements-dev.txt"`, absolute, distinct from `LOCK`, inside `ROOT`), verifies
+  committed pin parsing, and exercises `main(["--check"])` against both an empty requirements
+  boundary and an unlocked pin without touching production code or network. **Issue:** #206.
+- [x] **9.83** Pin `LOCK` boundary behaviour at `scripts/lock_dev_requirements.py:31`.
+  Done-when: `tests/test_scripts_lock_dev_requirementspy_lock.py` pins the path contract
+  (`ROOT / "requirements-dev.lock.txt"`, absolute, distinct from `REQUIREMENTS`, inside `ROOT`),
+  verifies the committed lock starts with `HEADER` and covers `REQUIREMENTS`, and exercises
+  `main(["--check"])` against both a missing lock boundary and a hashed lock. **Issue:** #207.
+- [x] **9.84** Pin `HEADER` boundary behaviour at `scripts/lock_dev_requirements.py:33`.
+  Done-when: `tests/test_scripts_lock_dev_requirementspy_header.py` pins `HEADER` as a
+  comment-only, newline-terminated string that yields zero parsed pins, verifies it names the
+  lock contract, and exercises `render()` with zero resolved packages (boundary) and with
+  stubbed packages and hashes (non-boundary) without network access. **Issue:** #208.
+- [x] **9.85** Pin `pinned()` boundary behaviour at `scripts/lock_dev_requirements.py:46`.
+  Done-when: `tests/test_scripts_lock_dev_requirementspy_pinned.py` covers empty files,
+  comments/blanks/non-exact specifiers, missing files (`FileNotFoundError`), case-insensitive
+  sorting preserving package name case, and stripping inline comments, whitespace and trailing
+  hash continuation backslashes. **Issue:** #209.
 ## 6. Gates
 
 - [x] **G1** CI green on `main`: `ci / python` passing on the merged commit, and
@@ -932,7 +952,7 @@ it is why this repository's value right now is the plumbing rather than the find
 | 1 | The action | 11 | 11 | 100% |
 | 2 | Public shape | 12 | 13 | 92% |
 | 3 | Real use | 8 | 8 | 100% |
-| 9 (backlog) | Backlog, not scheduled | 82 | 83 | 99% |
+| 9 (backlog) | Backlog, not scheduled | 86 | 87 | 99% |
 | **All phases** | **Readiness total** | **38** | **39** | **97%** |
 | Gates | G1 to G5 | 4 | 5 | 80% |
 <!-- PROGRESS:END -->
@@ -944,6 +964,7 @@ it is why this repository's value right now is the plumbing rather than the find
 | 2026-12-17T11:08Z | Tasks 9.70 to 9.73 close locally: added focused boundary and representative unit tests for `locked`, `resolve`, `hashes_for`, and `stale` in `scripts/lock_dev_requirements.py` across four new stdlib-only test modules (`tests/test_scripts_lock_dev_requirementspy_locked.py`, `tests/test_scripts_lock_dev_requirementspy_resolve.py`, `tests/test_scripts_lock_dev_requirementspy_hashes_for.py`, `tests/test_scripts_lock_dev_requirementspy_stale.py`), adding 19 test cases without touching production code, escaping, or the hidden state comment. | 9.70, 9.71, 9.72, 9.73 |
 | 2026-12-17T11:08Z | Add focused boundary and contract unit tests for `finding_rows` (#244), `account_rows` (#245), `_snapshot` (#246), and `account_status` (#247) in `scripts/render_report.py` without modifying production code, escaping, or the hidden state comment; regenerate `ROADMAP.md` progress table and synchronize README test count metrics. | 9.74, 9.75, 9.76, 9.77 |
 | 2026-12-17T11:08Z | Add focused boundary and representative unit tests for `render_report.cell()` (`tests/test_scripts_render_reportpy_cell.py`, #234), `render_report.render_sarif()` (`tests/test_scripts_render_reportpy_render_sarif.py`, #251), `render_report.parse_args()` (`tests/test_scripts_render_reportpy_parse_args.py`, #252), and `roadmap_progress.END` (`tests/test_scripts_roadmap_progresspy_end.py`, #255). No production code changed; escaping and the hidden state comment are unchanged. | 9.78, 9.79, 9.80, 9.81 |
+| 2026-12-17T11:08Z | Add focused stdlib boundary test suites for `REQUIREMENTS`, `LOCK`, `HEADER`, and `pinned()` in `scripts/lock_dev_requirements.py` (`tests/test_scripts_lock_dev_requirementspy_{requirements,lock,header,pinned}.py`, 17 new tests, 714 total locally) without modifying production code, escaping, or the hidden state comment. | 9.82, 9.83, 9.84, 9.85 |
 | 2026-11-28T12:55Z | Replace unverified Run 1 (`132891045102` / ledger `65434172`) in `docs/MAINNET_RUN.md` and align 3.3/3.8 notes with a verified live `stellar-gauge check` mainnet run at ledger `65716863` (commit `3a2aad12088d61541c53fb33bcba4b40fa440b93`, `2026-11-28T12:53:16Z`, exit 0, 1 info finding) and explicitly document that `watch.yml` runs on testnet under D-03. | 3.3, 3.8 |
 | 2026-11-25 | Task 3.8 closes: record Tuesday 2026-11-10 scheduled run proof (Run 42826185995, Job 129863979977), verify fallback leave-alone path with no inputs context; earlier 65434172 note in `docs/MAINNET_RUN.md` superseded on 2026-11-28. | 3.8 |
 | 2026-11-25 | Merged dependabot PR #178: routine dependency bump, merged after the roadmap gate asked for this row. No task changes and no behaviour change; the pinned tool and action versions move together. | none ticked |
