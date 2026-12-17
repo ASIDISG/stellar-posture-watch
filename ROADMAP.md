@@ -15,7 +15,7 @@ G4 are closed below, on the runs and on the reading of the body against the repo
 and 3.4 did not close it: one maintainer wrote both callers. Every claim here names the run or
 the file it was read from.
 
-Last updated: 2026-12-17T11:08Z (test(render_report): pin finding_rows, account_rows, _snapshot, and account_status boundary behaviour; test(lock_dev_requirements): pin locked, resolve, hashes_for, stale boundary behaviour; test: pin boundary behaviour for cell, render_sarif, parse_args, and roadmap_progress.END; test(lock_dev_requirements): pin REQUIREMENTS, LOCK, HEADER and pinned boundary behaviour for #206-#209; close 9.70-9.73, pin render_report MARKDOWN_SPECIAL, MENTION, LINE_BREAK, NO_CHANGE_SUMMARY boundary tests; test: pin boundary behaviour for render_report and roadmap_progress; test(lock_dev_requirements, render_report): pin render, main, MARKER_PREFIX and MARKER_SUFFIX boundary behaviour; pin render_report Finding/Refused/escape/fenced boundary tests, tasks 9.74-9.77; test(render_report): pin decode_state, sort_findings, fit_body, row_indexes boundary behaviour)
+Last updated: 2026-12-17T11:08Z (test(render_report): pin finding_rows, account_rows, _snapshot, and account_status boundary behaviour; test(lock_dev_requirements): pin locked, resolve, hashes_for, stale boundary behaviour; test: pin boundary behaviour for cell, render_sarif, parse_args, and roadmap_progress.END; test(lock_dev_requirements): pin REQUIREMENTS, LOCK, HEADER and pinned boundary behaviour for #206-#209; close 9.70-9.73, pin render_report MARKDOWN_SPECIAL, MENTION, LINE_BREAK, NO_CHANGE_SUMMARY boundary tests; test: pin boundary behaviour for render_report and roadmap_progress; test(lock_dev_requirements, render_report): pin render, main, MARKER_PREFIX and MARKER_SUFFIX boundary behaviour; pin render_report Finding/Refused/escape/fenced boundary tests, tasks 9.74-9.77; test(render_report): pin decode_state, sort_findings, fit_body, row_indexes boundary behaviour; close 9.70-9.73, pin render_report SEVERITIES, SEVERITY_RANK, SARIF_LEVEL, HEX64 boundary tests)
 rather than three, because a contributor who picked up two of them learned no format at all. The
 organization's `ISSUE_CONTRACT.md` in `posture-sec/.github` defines PI-1: a marker line naming the
 repository, the roadmap row, the kind and the wave tier, then nine numbered sections in the order a
@@ -1005,6 +1005,30 @@ it is why this repository's value right now is the plumbing rather than the find
   (empty lines, lines without finding rows, exact `| high |` and `| warn |` prefixes with near
   matches rejected, inline pipes) and a representative rendered table slice, using stdlib only
   and no network. **Issue:** #243.
+- [x] **9.106** Pin `SEVERITIES` boundary behaviour with direct unit tests. Done-when:
+  `tests/test_scripts_render_reportpy_severities.py` pins the exact `("high", "warn")` tuple
+  value, order and length, accepts each declared severity through `collect_findings()` and
+  `decode_state()`, and refuses representative non-members (`info`, `error`, `HIGH`, empty,
+  `None`) with `Refused`. Production code, escaping, and the hidden state comment are
+  unchanged. **Issue:** #222.
+- [x] **9.107** Pin `SEVERITY_RANK` boundary behaviour with direct unit tests. Done-when:
+  `tests/test_scripts_render_reportpy_severity_rank.py` pins the exact `{"high": 0, "warn": 1}`
+  mapping and key parity with `SEVERITIES`, asserts zero is the lowest boundary and `warn` the
+  highest, checks `sort_findings()` orders `high` before `warn` and breaks ties by rule, account
+  and fingerprint, and asserts unknown severities raise `KeyError`. Production code, escaping,
+  and the hidden state comment are unchanged. **Issue:** #223.
+- [x] **9.108** Pin `SARIF_LEVEL` boundary behaviour with direct unit tests. Done-when:
+  `tests/test_scripts_render_reportpy_sarif_level.py` pins the exact `{"high": "error",
+  "warn": "warning"}` mapping and key parity with `SEVERITIES`, asserts unknown severities fall
+  back to `note` via `.get()` while direct lookup raises `KeyError`, and renders the findings,
+  warn and clean fixtures through `render_sarif()` to assert the emitted levels. Production
+  code, escaping, and the hidden state comment are unchanged. **Issue:** #224.
+- [x] **9.109** Pin `HEX64` boundary behaviour with direct unit tests. Done-when:
+  `tests/test_scripts_render_reportpy_hex64.py` pins the exact anchored pattern, accepts
+  64-character lowercase hex fingerprints, rejects 63 and 65 characters, uppercase, non-hex
+  and noise-wrapped inputs, pins the `$` anchor before a single trailing newline, and asserts
+  `collect_findings()` and `decode_state()` refuse fingerprint boundary inputs with `Refused`.
+  Production code, escaping, and the hidden state comment are unchanged. **Issue:** #225.
 ## 6. Gates
 
 - [x] **G1** CI green on `main`: `ci / python` passing on the merged commit, and
@@ -1070,7 +1094,7 @@ it is why this repository's value right now is the plumbing rather than the find
 | 1 | The action | 11 | 11 | 100% |
 | 2 | Public shape | 12 | 13 | 92% |
 | 3 | Real use | 8 | 8 | 100% |
-| 9 (backlog) | Backlog, not scheduled | 106 | 107 | 99% |
+| 9 (backlog) | Backlog, not scheduled | 110 | 111 | 99% |
 | **All phases** | **Readiness total** | **38** | **39** | **97%** |
 | Gates | G1 to G5 | 4 | 5 | 80% |
 <!-- PROGRESS:END -->
@@ -1139,6 +1163,7 @@ it is why this repository's value right now is the plumbing rather than the find
 | 2026-11-22T00:00Z | Tasks 9.63, 9.64, and 9.65 close: `tests/test_state_budget_zero.py` renders `report-findings.json` with `--max-state-entries 0` and asserts the body contains "carries 0 of 1", the marker decodes to `[]`, and the summary has `omitted == 1` and `changed` is `True`; `tests/test_state_empty_marker.py` asserts a previous body whose marker encodes `[]` reads as unchanged against a clean report and surfaces one new finding against `report-findings.json`; `tests/test_summary_keys.py` asserts the nine-key summary set, integer types on the count fields, bool on `changed`, str on `as_of`, and that `sync_issue.read_summary` and `comment_body` accept the written file. Suite moves from 402 to 417 cases. `ruff` 0.17.3 and `ruff format --check` clean. | 9.63, 9.64, 9.65 |
 | 2026-12-09 22:40 | ci: add the supply-chain malware scan gate. It scans every tracked file for the PolinRider indicators (invisible Unicode, decode-and-eval loaders, install-hook droppers, VS Code auto-run tasks, credential harvesting and exfiltration endpoints) plus risky workflow triggers, and runs OSV-Scanner over the lockfiles. The workflow runs on `pull_request` and on `push` to `main` with a read-only token, so a pull request under scan cannot reach secrets. | none ticked |
 | 2026-12-17T11:08Z | Tasks 9.86 to 9.89 close locally: added four focused stdlib unit test modules (`tests/test_scripts_render_reportpy_markdown_special.py`, `tests/test_scripts_render_reportpy_mention.py`, `tests/test_scripts_render_reportpy_line_break.py`, `tests/test_scripts_render_reportpy_no_change_summary.py`) adding 27 cases that pin boundary and non-boundary behaviour for `MARKDOWN_SPECIAL`, `MENTION`, `LINE_BREAK`, and `NO_CHANGE_SUMMARY` in `scripts/render_report.py` without modifying production code, escaping logic, or the hidden state comment format. Suite moves from 714 to 741 cases on CPython 3.11.16. | 9.86, 9.87, 9.88, 9.89 |
+| 2026-12-17T13:03Z | Tasks 9.106 to 9.109 close locally: four new focused stdlib unittest modules (`tests/test_scripts_render_reportpy_severities.py`, `tests/test_scripts_render_reportpy_severity_rank.py`, `tests/test_scripts_render_reportpy_sarif_level.py`, `tests/test_scripts_render_reportpy_hex64.py`) add 39 cases pinning boundary and representative behaviour for `SEVERITIES`, `SEVERITY_RANK`, `SARIF_LEVEL` and `HEX64` in `scripts/render_report.py`; production code, escaping and the hidden state comment are unchanged. Suite moves from 857 to 896 cases on CPython 3.11.16. | 9.106, 9.107, 9.108, 9.109 |
 
 ## 9. Last updated line format
 
