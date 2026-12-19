@@ -15,7 +15,7 @@ G4 are closed below, on the runs and on the reading of the body against the repo
 and 3.4 did not close it: one maintainer wrote both callers. Every claim here names the run or
 the file it was read from.
 
-Last updated: 2026-12-19T17:31Z (merge upstream and keep roadmap task ids unique)
+Last updated: 2026-12-19T18:20Z (docs: make the Wave packet's numbers and runner traceable, 9.131)
 rather than three, because a contributor who picked up two of them learned no format at all. The
 organization's `ISSUE_CONTRACT.md` in `posture-sec/.github` defines PI-1: a marker line naming the
 repository, the roadmap row, the kind and the wave tier, then nine numbered sections in the order a
@@ -1112,6 +1112,18 @@ Original scope for **9.6** (completed below): The Scorecard gaps this repository
   direct stdlib tests cover empty, missing, invalid-UTF-8 and whitespace files, a valid
   composite action, and ordered diagnostics for multiple violations. Production code,
   renderer escaping and the hidden state comment are unchanged.
+- [x] **9.131** Make every number and runner in `docs/WAVE_SUBMISSION.md` traceable to this
+  repository. Done-when: the packet names `python3 -m unittest discover -s tests -t tests` and no
+  longer names `pytest`; its headline test count equals the number in `site/data/badge-tests.json`;
+  the 167 cases kept as history in the G1 bullet stay beside job 126445751941; each Scorecard result
+  is followed by the job, commit or date it came from, so the first (5.2, job 126460914087 at
+  `8a308ac`), the 7.4 of 2026-11-09 that has no recorded run and the latest (6.9 over 18 checks, job 155684980782
+  at `91e79a6`, 2026-12-19) are told apart; and `tests/test_wave_packet_claims.py` asserts the
+  runner, the count, the attribution and that every score appears in `README.md` or `ROADMAP.md`. No
+  historical number was changed to a current one. For the 7.4 reading no job id or commit is
+  recorded: the 2026-11-09 and 2026-11-07 `scorecard / analysis` job logs do not print the aggregate
+  and the scorecard API keeps only the latest result, so the packet dates it and says it is not
+  traceable to a run. **Issue:** #150.
 
 ## 6. Gates
 
@@ -1178,7 +1190,7 @@ Original scope for **9.6** (completed below): The Scorecard gaps this repository
 | 1 | The action | 11 | 11 | 100% |
 | 2 | Public shape | 12 | 13 | 92% |
 | 3 | Real use | 8 | 8 | 100% |
-| 9 (backlog) | Backlog, not scheduled | 127 | 127 | 100% |
+| 9 (backlog) | Backlog, not scheduled | 128 | 128 | 100% |
 | **All phases** | **Readiness total** | **38** | **39** | **97%** |
 | Gates | G1 to G5 | 4 | 5 | 80% |
 <!-- PROGRESS:END -->
@@ -1187,6 +1199,7 @@ Original scope for **9.6** (completed below): The Scorecard gaps this repository
 
 | Date (UTC) | Change | Tasks |
 | --- | --- | --- |
+| 2026-12-19T15:24Z | `docs/WAVE_SUBMISSION.md` names the runner this repository has (`python3 -m unittest discover -s tests -t tests`, not `pytest`), states the badge's test count, keeps the 167 cases of the first green run beside its job id, and attributes each Scorecard reading (5.2 job 126460914087 at `8a308ac`; 7.4 dated 2026-11-09 with no run recorded; 6.9 job 155684980782 at `91e79a6` on 2026-12-19) instead of presenting 7.4 as live (#150). `tests/test_wave_packet_claims.py` pins the runner, the count, the attribution and the cross-reference. Regenerate progress table and README metrics. | 9.125 |
 | 2026-12-19T17:31Z | Merge upstream #203 tests and retain its task 9.122. Move the formerly duplicated boolean-input task to 9.123 and this PR tasks to 9.124–9.127, then regenerate progress and README metrics. | 9.123, 9.124, 9.125, 9.126, 9.127 |
 | 2026-12-19T14:00Z | Complete the README script schematic and stdlib checker hint; reject duplicate task ids and malformed Last updated lines. Preserve escaping and hidden state behavior. Consolidate the stale 9.6 scope into history and renumber the boolean-input 9.47 task to 9.123. | 9.124, 9.125, 9.126, 9.127 |
 | 2026-12-19T13:37Z | Add six direct stdlib tests for `check_action.check` boundary and representative inputs (#203). Production code, renderer escaping and the hidden state comment are unchanged. | 9.122 |
