@@ -15,7 +15,7 @@ G4 are closed below, on the runs and on the reading of the body against the repo
 and 3.4 did not close it: one maintainer wrote both callers. Every claim here names the run or
 the file it was read from.
 
-Last updated: 2026-12-19T18:48Z (merge main, renumber task 9.132)
+Last updated: 2026-12-19T18:51Z (merge main, renumber task 9.133)
 rather than three, because a contributor who picked up two of them learned no format at all. The
 organization's `ISSUE_CONTRACT.md` in `posture-sec/.github` defines PI-1: a marker line naming the
 repository, the roadmap row, the kind and the wave tier, then nine numbered sections in the order a
@@ -1120,6 +1120,8 @@ Original scope for **9.6** (completed below): The Scorecard gaps this repository
 
 - [x] **9.132** Pin `SHA_PIN` boundary behaviour in `scripts/check_action.py:23`. Done-when:
 
+- [x] **9.133** Treat a missing README metrics marker as stale in `scripts/sync_readme.py`.
+
 ## 6. Gates
 
 - [x] **G1** CI green on `main`: `ci / python` passing on the merged commit, and
@@ -1185,7 +1187,7 @@ Original scope for **9.6** (completed below): The Scorecard gaps this repository
 | 1 | The action | 11 | 11 | 100% |
 | 2 | Public shape | 12 | 13 | 92% |
 | 3 | Real use | 8 | 8 | 100% |
-| 9 (backlog) | Backlog, not scheduled | 132 | 132 | 100% |
+| 9 (backlog) | Backlog, not scheduled | 133 | 133 | 100% |
 | **All phases** | **Readiness total** | **38** | **39** | **97%** |
 | Gates | G1 to G5 | 4 | 5 | 80% |
 <!-- PROGRESS:END -->
@@ -1195,6 +1197,7 @@ Original scope for **9.6** (completed below): The Scorecard gaps this repository
 | Date (UTC) | Change | Tasks |
 | --- | --- | --- |
 | 2026-12-19T17:31Z | Merge upstream #203 tests and retain its task 9.122. Move the formerly duplicated boolean-input task to 9.123 and this PR tasks to 9.124–9.127, then regenerate progress and README metrics. | 9.123, 9.124, 9.125, 9.126, 9.127 |
+| 2026-12-19T15:15Z | `scripts/sync_readme.py` no longer lets `--check` pass when `<!-- METRICS:START -->` or `<!-- METRICS:END -->` is gone from the README (#151): the missing marker is named on stderr, the exit is 1 and nothing is written, in check and in plain runs. `tests/test_sync_readme_markers.py` pins the four cases and the refusal; the real README and badge files are unchanged by the code. Regenerate progress table and README metrics. | 9.133 |
 | 2026-12-19T15:11Z | Add focused boundary unit tests for `check_action.SHA_PIN` (#186): the 40 character hex boundary on both sides, case, name and comment shapes, whitespace, anchoring and the `$` trailing-newline difference between `match` and `fullmatch`, plus the shipped `action.yml` pins. No production code, escaping, or hidden state comment changes; regenerate progress table and README metrics. | 9.132 |
 | 2026-12-19T15:08Z | Close 9.128 to 9.131: sort the changelog newest first and delete the stray blank line with an order guard; add `scripts/sync_readme.py` and `scripts/lock_dev_requirements.py` to the mypy target list with a tree guard; add a README-versus-pin dev tool version guard and correct the README ruff claim to 0.17.6; derive the gate row label from the counted gate ids (`G1 to G5`, `G1, G3, G5`, or `Gates`) with direct tests; regenerate the progress table and README metrics. | 9.128, 9.129, 9.130, 9.131 |
 | 2026-12-19T14:00Z | Complete the README script schematic and stdlib checker hint; reject duplicate task ids and malformed Last updated lines. Preserve escaping and hidden state behavior. Consolidate the stale 9.6 scope into history and renumber the boolean-input 9.47 task to 9.123. | 9.124, 9.125, 9.126, 9.127 |
