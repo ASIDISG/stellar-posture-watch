@@ -15,7 +15,7 @@ G4 are closed below, on the runs and on the reading of the body against the repo
 and 3.4 did not close it: one maintainer wrote both callers. Every claim here names the run or
 the file it was read from.
 
-Last updated: 2026-12-19T17:31Z (merge upstream and keep roadmap task ids unique)
+Last updated: 2026-12-19T18:19Z (test: pin SHA_PIN boundary behaviour, 9.128)
 rather than three, because a contributor who picked up two of them learned no format at all. The
 organization's `ISSUE_CONTRACT.md` in `posture-sec/.github` defines PI-1: a marker line naming the
 repository, the roadmap row, the kind and the wave tier, then nine numbered sections in the order a
@@ -1112,6 +1112,16 @@ Original scope for **9.6** (completed below): The Scorecard gaps this repository
   direct stdlib tests cover empty, missing, invalid-UTF-8 and whitespace files, a valid
   composite action, and ordered diagnostics for multiple violations. Production code,
   renderer escaping and the hidden state comment are unchanged.
+- [x] **9.128** Pin `SHA_PIN` boundary behaviour in `scripts/check_action.py:23`. Done-when:
+  `tests/test_scripts_check_actionpy_sha_pin.py` calls `SHA_PIN` with exactly 40 lowercase hex
+  characters, 39 and 41, a short sha, uppercase and non-hex digits, tags and branch names, names
+  with each allowed and several disallowed characters, the optional ` # v...` comment with its
+  spacing, case and trailing-text variants, leading and trailing whitespace, and every third-party
+  `uses:` pin in the shipped `action.yml`, and pins that `$` lets `match` accept one trailing
+  newline where `fullmatch` does not. Eleven mutations of the pattern (a changed length, a length
+  range, uppercase allowed, comment required or free text, a dropped start anchor, `\Z`, an empty or
+  colon-bearing name, `re.I`, `re.M`) each fail it. Production code, escaping, and the hidden state
+  comment are unchanged. **Issue:** #186.
 
 ## 6. Gates
 
@@ -1178,7 +1188,7 @@ Original scope for **9.6** (completed below): The Scorecard gaps this repository
 | 1 | The action | 11 | 11 | 100% |
 | 2 | Public shape | 12 | 13 | 92% |
 | 3 | Real use | 8 | 8 | 100% |
-| 9 (backlog) | Backlog, not scheduled | 127 | 127 | 100% |
+| 9 (backlog) | Backlog, not scheduled | 128 | 128 | 100% |
 | **All phases** | **Readiness total** | **38** | **39** | **97%** |
 | Gates | G1 to G5 | 4 | 5 | 80% |
 <!-- PROGRESS:END -->
@@ -1187,6 +1197,7 @@ Original scope for **9.6** (completed below): The Scorecard gaps this repository
 
 | Date (UTC) | Change | Tasks |
 | --- | --- | --- |
+| 2026-12-19T15:11Z | Add focused boundary unit tests for `check_action.SHA_PIN` (#186): the 40 character hex boundary on both sides, case, name and comment shapes, whitespace, anchoring and the `$` trailing-newline difference between `match` and `fullmatch`, plus the shipped `action.yml` pins. No production code, escaping, or hidden state comment changes; regenerate progress table and README metrics. | 9.122 |
 | 2026-12-19T17:31Z | Merge upstream #203 tests and retain its task 9.122. Move the formerly duplicated boolean-input task to 9.123 and this PR tasks to 9.124–9.127, then regenerate progress and README metrics. | 9.123, 9.124, 9.125, 9.126, 9.127 |
 | 2026-12-19T14:00Z | Complete the README script schematic and stdlib checker hint; reject duplicate task ids and malformed Last updated lines. Preserve escaping and hidden state behavior. Consolidate the stale 9.6 scope into history and renumber the boolean-input 9.47 task to 9.123. | 9.124, 9.125, 9.126, 9.127 |
 | 2026-12-19T13:37Z | Add six direct stdlib tests for `check_action.check` boundary and representative inputs (#203). Production code, renderer escaping and the hidden state comment are unchanged. | 9.122 |
