@@ -15,7 +15,7 @@ G4 are closed below, on the runs and on the reading of the body against the repo
 and 3.4 did not close it: one maintainer wrote both callers. Every claim here names the run or
 the file it was read from.
 
-Last updated: 2026-12-19T17:31Z (merge upstream and keep roadmap task ids unique)
+Last updated: 2026-12-19T18:20Z (docs: pin the action refs the site builder emits, 9.130)
 rather than three, because a contributor who picked up two of them learned no format at all. The
 organization's `ISSUE_CONTRACT.md` in `posture-sec/.github` defines PI-1: a marker line naming the
 repository, the roadmap row, the kind and the wave tier, then nine numbered sections in the order a
@@ -1112,6 +1112,16 @@ Original scope for **9.6** (completed below): The Scorecard gaps this repository
   direct stdlib tests cover empty, missing, invalid-UTF-8 and whitespace files, a valid
   composite action, and ordered diagnostics for multiple violations. Production code,
   renderer escaping and the hidden state comment are unchanged.
+- [x] **9.130** Pin both `uses:` lines the site builder emits. Done-when: `site/assets/site.js`
+  emits `actions/checkout` at `3d3c42e5aac5ba805825da76410c181273ba90b1` with its `# v7.0.1`
+  comment, the same pin `example/workflow.yml` carries, and `posture-sec/stellar-posture-watch` at a
+  40 hex placeholder under a YAML comment that says to replace it with the full 40-character commit
+  sha that was read and not to copy the placeholder; and `tests/test_site_builder_pins.py` reads the
+  template literal as text, with no Node, and refuses any `uses:` that is not a full lowercase 40
+  hex sha or a `./` path, accepting `./` and rejecting tags, branches, short, long and uppercase
+  shas, a bare name and an interpolation. Before the change it fails naming `@v4` and `@main`. The
+  builder's output was also run under Node against a DOM stub and parsed as YAML. The README,
+  `example/workflow.yml`, the simulator and the stylesheet are unchanged. **Issue:** #152.
 
 ## 6. Gates
 
@@ -1178,7 +1188,7 @@ Original scope for **9.6** (completed below): The Scorecard gaps this repository
 | 1 | The action | 11 | 11 | 100% |
 | 2 | Public shape | 12 | 13 | 92% |
 | 3 | Real use | 8 | 8 | 100% |
-| 9 (backlog) | Backlog, not scheduled | 127 | 127 | 100% |
+| 9 (backlog) | Backlog, not scheduled | 128 | 128 | 100% |
 | **All phases** | **Readiness total** | **38** | **39** | **97%** |
 | Gates | G1 to G5 | 4 | 5 | 80% |
 <!-- PROGRESS:END -->
@@ -1187,6 +1197,7 @@ Original scope for **9.6** (completed below): The Scorecard gaps this repository
 
 | Date (UTC) | Change | Tasks |
 | --- | --- | --- |
+| 2026-12-19T15:19Z | The workflow the site builder emits pins both `uses:` lines (#152): `actions/checkout` at the sha the example workflow uses with its `# v7.0.1` comment, and the action at a 40 hex placeholder under a comment that says to substitute the full sha that was read. `tests/test_site_builder_pins.py` extracts the template from `site/assets/site.js` as text and refuses any `uses:` that is not a full sha or a local path, with the checker tested on its own strings first. Regenerate progress table and README metrics. | 9.124 |
 | 2026-12-19T17:31Z | Merge upstream #203 tests and retain its task 9.122. Move the formerly duplicated boolean-input task to 9.123 and this PR tasks to 9.124–9.127, then regenerate progress and README metrics. | 9.123, 9.124, 9.125, 9.126, 9.127 |
 | 2026-12-19T14:00Z | Complete the README script schematic and stdlib checker hint; reject duplicate task ids and malformed Last updated lines. Preserve escaping and hidden state behavior. Consolidate the stale 9.6 scope into history and renumber the boolean-input 9.47 task to 9.123. | 9.124, 9.125, 9.126, 9.127 |
 | 2026-12-19T13:37Z | Add six direct stdlib tests for `check_action.check` boundary and representative inputs (#203). Production code, renderer escaping and the hidden state comment are unchanged. | 9.122 |
