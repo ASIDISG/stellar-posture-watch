@@ -15,7 +15,7 @@ G4 are closed below, on the runs and on the reading of the body against the repo
 and 3.4 did not close it: one maintainer wrote both callers. Every claim here names the run or
 the file it was read from.
 
-Last updated: 2026-12-19T18:40Z (merge main, resolve conflicts, renumber tasks 9.128-9.131)
+Last updated: 2026-12-19T18:48Z (merge main, renumber task 9.132)
 rather than three, because a contributor who picked up two of them learned no format at all. The
 organization's `ISSUE_CONTRACT.md` in `posture-sec/.github` defines PI-1: a marker line naming the
 repository, the roadmap row, the kind and the wave tier, then nine numbered sections in the order a
@@ -1118,6 +1118,8 @@ Original scope for **9.6** (completed below): The Scorecard gaps this repository
 - [x] **9.130** Tie the README dev-tool version claims to the pins. Done-when: `tests/test_tool_version_claims.py` reads the `ruff` and `mypy` pins from `requirements-dev.txt` and asserts the versions named in the README Checks paragraph equal them, ignores unrelated version-like strings, fails with both versions printed when a pin is bumped in a temp copy, and reads files only. The README `ruff` claim is corrected to 0.17.6. **Issue:** #144.
 - [x] **9.131** Derive the gate row label from the gate ids that were counted. Done-when: `scripts/roadmap_progress.py` keeps each gate id beside its mark, the gate `Count` carries the ids, contiguous gates render `G1 to G5`, non-contiguous gates render `G1, G3, G5`, an empty checklist keeps `Gates`, and `tests/test_gate_row_label.py` asserts label, done and total plus a `--check` smoke run on the real `ROADMAP.md`. **Issue:** #145.
 
+- [x] **9.132** Pin `SHA_PIN` boundary behaviour in `scripts/check_action.py:23`. Done-when:
+
 ## 6. Gates
 
 - [x] **G1** CI green on `main`: `ci / python` passing on the merged commit, and
@@ -1183,7 +1185,7 @@ Original scope for **9.6** (completed below): The Scorecard gaps this repository
 | 1 | The action | 11 | 11 | 100% |
 | 2 | Public shape | 12 | 13 | 92% |
 | 3 | Real use | 8 | 8 | 100% |
-| 9 (backlog) | Backlog, not scheduled | 131 | 131 | 100% |
+| 9 (backlog) | Backlog, not scheduled | 132 | 132 | 100% |
 | **All phases** | **Readiness total** | **38** | **39** | **97%** |
 | Gates | G1 to G5 | 4 | 5 | 80% |
 <!-- PROGRESS:END -->
@@ -1193,6 +1195,7 @@ Original scope for **9.6** (completed below): The Scorecard gaps this repository
 | Date (UTC) | Change | Tasks |
 | --- | --- | --- |
 | 2026-12-19T17:31Z | Merge upstream #203 tests and retain its task 9.122. Move the formerly duplicated boolean-input task to 9.123 and this PR tasks to 9.124–9.127, then regenerate progress and README metrics. | 9.123, 9.124, 9.125, 9.126, 9.127 |
+| 2026-12-19T15:11Z | Add focused boundary unit tests for `check_action.SHA_PIN` (#186): the 40 character hex boundary on both sides, case, name and comment shapes, whitespace, anchoring and the `$` trailing-newline difference between `match` and `fullmatch`, plus the shipped `action.yml` pins. No production code, escaping, or hidden state comment changes; regenerate progress table and README metrics. | 9.132 |
 | 2026-12-19T15:08Z | Close 9.128 to 9.131: sort the changelog newest first and delete the stray blank line with an order guard; add `scripts/sync_readme.py` and `scripts/lock_dev_requirements.py` to the mypy target list with a tree guard; add a README-versus-pin dev tool version guard and correct the README ruff claim to 0.17.6; derive the gate row label from the counted gate ids (`G1 to G5`, `G1, G3, G5`, or `Gates`) with direct tests; regenerate the progress table and README metrics. | 9.128, 9.129, 9.130, 9.131 |
 | 2026-12-19T14:00Z | Complete the README script schematic and stdlib checker hint; reject duplicate task ids and malformed Last updated lines. Preserve escaping and hidden state behavior. Consolidate the stale 9.6 scope into history and renumber the boolean-input 9.47 task to 9.123. | 9.124, 9.125, 9.126, 9.127 |
 | 2026-12-19T13:37Z | Add six direct stdlib tests for `check_action.check` boundary and representative inputs (#203). Production code, renderer escaping and the hidden state comment are unchanged. | 9.122 |
