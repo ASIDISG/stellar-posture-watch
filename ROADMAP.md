@@ -15,7 +15,7 @@ G4 are closed below, on the runs and on the reading of the body against the repo
 and 3.4 did not close it: one maintainer wrote both callers. Every claim here names the run or
 the file it was read from.
 
-Last updated: 2026-12-19T17:31Z (merge upstream and keep roadmap task ids unique)
+Last updated: 2026-12-19T18:20Z (tooling: treat a missing metrics marker as stale in sync_readme, 9.129)
 rather than three, because a contributor who picked up two of them learned no format at all. The
 organization's `ISSUE_CONTRACT.md` in `posture-sec/.github` defines PI-1: a marker line naming the
 repository, the roadmap row, the kind and the wave tier, then nine numbered sections in the order a
@@ -1112,6 +1112,17 @@ Original scope for **9.6** (completed below): The Scorecard gaps this repository
   direct stdlib tests cover empty, missing, invalid-UTF-8 and whitespace files, a valid
   composite action, and ordered diagnostics for multiple violations. Production code,
   renderer escaping and the hidden state comment are unchanged.
+- [x] **9.129** Treat a missing README metrics marker as stale in `scripts/sync_readme.py`.
+  Done-when: `sync()` checks the README for `<!-- METRICS:START -->` and `<!-- METRICS:END -->`
+  before it writes anything, and a README missing either or both makes `--check` and a plain run
+  exit 1 with one stderr line naming each missing marker and saying nothing was written; a plain run
+  refuses and does not repair, because the script cannot know where the table belonged, and the
+  module docstring says so; `tests/test_sync_readme_markers.py` covers START removed, END removed,
+  both removed, the happy path and the plain-run refusal over a temporary README, asserting the
+  return value, the message and that no file changed; and the real `README.md` and
+  `site/data/badge-*.json` are byte-identical under the new code. Out of scope and unchanged: a
+  missing README file, markers in the wrong order, and the badge directory being created during
+  `--check`. **Issue:** #151.
 
 ## 6. Gates
 
@@ -1178,7 +1189,7 @@ Original scope for **9.6** (completed below): The Scorecard gaps this repository
 | 1 | The action | 11 | 11 | 100% |
 | 2 | Public shape | 12 | 13 | 92% |
 | 3 | Real use | 8 | 8 | 100% |
-| 9 (backlog) | Backlog, not scheduled | 127 | 127 | 100% |
+| 9 (backlog) | Backlog, not scheduled | 128 | 128 | 100% |
 | **All phases** | **Readiness total** | **38** | **39** | **97%** |
 | Gates | G1 to G5 | 4 | 5 | 80% |
 <!-- PROGRESS:END -->
@@ -1187,6 +1198,7 @@ Original scope for **9.6** (completed below): The Scorecard gaps this repository
 
 | Date (UTC) | Change | Tasks |
 | --- | --- | --- |
+| 2026-12-19T15:15Z | `scripts/sync_readme.py` no longer lets `--check` pass when `<!-- METRICS:START -->` or `<!-- METRICS:END -->` is gone from the README (#151): the missing marker is named on stderr, the exit is 1 and nothing is written, in check and in plain runs. `tests/test_sync_readme_markers.py` pins the four cases and the refusal; the real README and badge files are unchanged by the code. Regenerate progress table and README metrics. | 9.123 |
 | 2026-12-19T17:31Z | Merge upstream #203 tests and retain its task 9.122. Move the formerly duplicated boolean-input task to 9.123 and this PR tasks to 9.124–9.127, then regenerate progress and README metrics. | 9.123, 9.124, 9.125, 9.126, 9.127 |
 | 2026-12-19T14:00Z | Complete the README script schematic and stdlib checker hint; reject duplicate task ids and malformed Last updated lines. Preserve escaping and hidden state behavior. Consolidate the stale 9.6 scope into history and renumber the boolean-input 9.47 task to 9.123. | 9.124, 9.125, 9.126, 9.127 |
 | 2026-12-19T13:37Z | Add six direct stdlib tests for `check_action.check` boundary and representative inputs (#203). Production code, renderer escaping and the hidden state comment are unchanged. | 9.122 |
